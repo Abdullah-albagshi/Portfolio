@@ -1,0 +1,85 @@
+import { useGSAP } from '@gsap/react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import Link from 'next/link';
+import { useRef } from 'react';
+import { jobs, profile, skills, studies } from '@/content/profile';
+import { paths } from '@/lib/routes';
+import { TwoSides } from './two-sides';
+
+gsap.registerPlugin(ScrollTrigger, useGSAP);
+
+export function About({ active }: { active: boolean }) {
+	const sheet = useRef<HTMLElement>(null);
+
+	useGSAP(
+		() => {
+			gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+				gsap.utils.toArray<HTMLElement>('.skills ul').forEach((list) => {
+					gsap.from(list.children, {
+						scaleX: 0.3,
+						opacity: 0,
+						duration: 0.9,
+						stagger: 0.04,
+						ease: 'expo.out',
+						scrollTrigger: { scroller: sheet.current, trigger: list, start: 'top 88%' },
+					});
+				});
+			});
+		},
+		{ scope: sheet },
+	);
+
+	return (
+		<section ref={sheet} className='sheet about' aria-label='About' tabIndex={-1} inert={!active}>
+			<TwoSides active={active} />
+			<div className='story'>
+				<p className='intro'>{profile.intro}</p>
+				<div className='skills'>
+					{Object.values(skills).map(({ title, main, more }) => (
+						<div key={title}>
+							<h2>{title}</h2>
+							<ul>
+								{[...main, ...more].map((skill) => (
+									<li key={skill}>{skill}</li>
+								))}
+							</ul>
+						</div>
+					))}
+				</div>
+				<h2>Experience</h2>
+				{jobs.map((job) => (
+					<div className='job' key={job.company}>
+						<div>
+							<h3>{job.title}</h3>
+							<p>
+								{job.company}, {job.years}
+							</p>
+						</div>
+						<div>
+							{job.text && <p>{job.text}</p>}
+							{job.built?.map((item) => (
+								<div className='built' key={item.title}>
+									<h4>{item.title}</h4>
+									<p>{item.text}</p>
+								</div>
+							))}
+						</div>
+					</div>
+				))}
+				<h2 className='apart'>Study</h2>
+				<div className='studies'>
+					{studies.map((study) => (
+						<div key={study.title}>
+							<h3>{study.title}</h3>
+							<p>{study.text}</p>
+						</div>
+					))}
+				</div>
+			</div>
+			<Link className='next to-work' href={paths.work} scroll={false}>
+				<b>PROJECTS</b>
+			</Link>
+		</section>
+	);
+}
