@@ -6,7 +6,8 @@ export const profile = {
 		'I build web apps end to end, from the database to the screen. Developer since 2021, first at stc and now at Tatweer Educational Technologies.',
 	place: 'Riyadh, Saudi Arabia',
 	email: 'abdullah.albagshi@gmail.com',
-	whatsapp: `https://wa.me/966535287489?text=${encodeURIComponent('Hi Abdullah, I saw your portfolio.')}`,
+	whatsapp: `https://wa.me/966535287489?text=${encodeURIComponent("Hi Abdullah! I saw your portfolio and I'd love to talk.")}`,
+	cv: '/Abdullah-Albagshi-CV.pdf',
 	linkedin: 'https://www.linkedin.com/in/abdullah-albagshi/',
 	github: 'https://github.com/Abdullah-albagshi',
 };

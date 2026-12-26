@@ -28,17 +28,20 @@ export function Contact({ active }: { active: boolean }) {
 				<div>
 					<p className='ask'>Have a project, a role or a question? Send me a message.</p>
 					<div className='ways'>
-						<a className='way' href={profile.whatsapp} target='_blank' rel='noopener noreferrer'>
+						<a className='way whatsapp' href={profile.whatsapp} target='_blank' rel='noopener noreferrer'>
 							<b>WhatsApp</b>
 							<span>Start a chat</span>
 						</a>
-						<a className='way line' href={`mailto:${profile.email}`}>
+						<a className='way' href={`mailto:${profile.email}`}>
 							<b>Email</b>
 							<span>{profile.email}</span>
 						</a>
 					</div>
 					<div className='links'>
 						<CopyEmail />
+						<a href={profile.cv} target='_blank'>
+							My CV
+						</a>
 						<a href={profile.linkedin} target='_blank' rel='noopener noreferrer'>
 							LinkedIn
 						</a>

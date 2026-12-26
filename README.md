@@ -14,6 +14,7 @@ Then open http://localhost:3000.
 | To change | Open |
 | --- | --- |
 | Text, skills, jobs, contact links | `src/content/profile.ts` |
+| CV | `public/Abdullah-Albagshi-CV.pdf` |
 | Projects | `src/content/projects.ts` and `src/images` |
 | Colors | `src/lib/themes.ts` |
 | Animations between pages | `src/lib/motion.ts` |

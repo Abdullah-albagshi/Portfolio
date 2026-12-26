@@ -5,7 +5,7 @@ import { setTheme, useTheme } from '@/lib/use-theme';
 const swatch = (name: ThemeName) => {
 	const { ground, ink, looks } = themes[name];
 	return name === 'mixed'
-		? `conic-gradient(${ground} 25%, ${looks[1].ground} 0 50%, ${looks[2].ground} 0 75%, ${looks[0].ground} 0)`
+		? `conic-gradient(${ground} 25%, ${looks[1].ground} 0 50%, ${looks[3].ground} 0 75%, ${looks[0].ground} 0)`
 		: `linear-gradient(90deg, ${ground} 50%, ${ink} 50%)`;
 };
 

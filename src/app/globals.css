@@ -541,25 +541,26 @@ button {
 }
 .button,
 .way {
-	background: var(--sheet-ink);
-	color: var(--sheet);
+	background: var(--fill, var(--sheet));
+	color: var(--text, var(--sheet-ink));
 	border: 2px solid var(--sheet-ink);
 	text-decoration: none;
 	transition:
 		background 0.25s,
 		color 0.25s;
 }
-.button.line,
-.way.line,
 .button:hover,
 .way:hover {
-	background: none;
-	color: var(--sheet-ink);
-}
-.button.line:hover,
-.way.line:hover {
 	background: var(--sheet-ink);
 	color: var(--sheet);
+}
+.whatsapp {
+	--fill: var(--whatsapp);
+	--text: var(--whatsapp-ink);
+}
+.cv {
+	--fill: var(--cv);
+	--text: var(--cv-ink);
 }
 .button {
 	display: inline-flex;
@@ -678,18 +679,12 @@ button {
 }
 .two-sides .actions {
 	position: absolute;
-	z-index: 3;
+	z-index: 5;
 	right: var(--pad);
 	top: calc(var(--top) + 8.2vw);
 }
 .two-sides .button {
-	background: var(--sheet);
-	color: var(--sheet-ink);
 	box-shadow: 0 0 0 2px var(--sheet);
-}
-.two-sides .button:hover {
-	background: var(--sheet-ink);
-	color: var(--sheet);
 }
 .edge {
 	position: absolute;
@@ -756,21 +751,35 @@ button {
 	font-weight: 700;
 	text-wrap: pretty;
 }
-.story h2 {
+.story h2,
+.skills h2 {
 	margin: 0 0 14px;
 	font-size: 21px;
 	font-weight: 700;
 	line-height: 1.2;
 }
 .skills {
-	display: grid;
-	gap: 7vh;
-	margin: 14vh 0;
+	overflow: clip;
 }
 .skills > div {
 	display: grid;
 	grid-template-columns: 1fr 5fr;
 	gap: 8px 2%;
+	padding: 9vh var(--pad);
+	background: var(--fill);
+	color: var(--text);
+}
+.skills .front {
+	--fill: var(--front);
+	--text: var(--front-ink);
+}
+.skills .back {
+	--fill: var(--back);
+	--text: var(--back-ink);
+}
+.skills .tools {
+	--fill: var(--tools);
+	--text: var(--tools-ink);
 }
 .skills h2 {
 	margin-top: 0.7vw;
@@ -918,6 +927,50 @@ button {
 	font-size: 21px;
 }
 
+/* Phones and upright tablets stack the first screen */
+@media (max-width: 760px), (max-width: 1100px) and (orientation: portrait) {
+	.full-name {
+		top: 88px;
+		font-size: calc((100vw - 2 * var(--pad)) / 6.6);
+		white-space: normal;
+	}
+	.full-name span {
+		display: block;
+	}
+	.role {
+		top: calc(94px + 27vw);
+	}
+	.collage {
+		left: var(--pad);
+		right: auto;
+		top: calc(150px + 27vw);
+		bottom: auto;
+		width: min(100vw - 2 * var(--pad), 44svh);
+		height: min(52vw, 24svh);
+	}
+	.collage .phone {
+		width: 27%;
+	}
+	.collage .code pre {
+		max-height: 44vw;
+	}
+	.two-sides .list {
+		bottom: 96px;
+		width: 42%;
+	}
+	.list p {
+		font-size: 15px;
+	}
+	.two-sides .actions {
+		top: auto;
+		right: auto;
+		bottom: 20px;
+		left: var(--pad);
+	}
+	.edge i {
+		top: calc(150px + 27vw + 13svh);
+	}
+}
 @media (max-width: 760px) {
 	.header nav {
 		gap: 12px;
@@ -976,50 +1029,15 @@ button {
 	.gallery .phone {
 		width: 30%;
 	}
-	.full-name {
-		top: 88px;
-		font-size: calc((100vw - 2 * var(--pad)) / 6.6);
-		white-space: normal;
+	.wide-only {
+		display: none;
 	}
-	.full-name span {
-		display: block;
-	}
-	.role {
-		top: calc(94px + 27vw);
-	}
-	.collage {
-		left: var(--pad);
-		right: auto;
-		top: calc(150px + 27vw);
-		bottom: auto;
-		width: min(100vw - 2 * var(--pad), 44svh);
-		height: min(52vw, 24svh);
-	}
-	.collage .phone {
-		width: 27%;
-	}
-	.collage .code pre {
-		max-height: 44vw;
-	}
-	.two-sides .list {
-		bottom: 96px;
-		width: 42%;
-	}
-	.list p {
-		font-size: 15px;
-	}
-	.two-sides .actions {
-		top: auto;
-		right: auto;
-		bottom: 20px;
-		left: var(--pad);
-	}
-	.edge i {
-		top: calc(150px + 27vw + 13svh);
+	.actions {
+		gap: 8px;
 	}
 	.button {
-		padding: 0 20px;
-		font-size: 17px;
+		padding: 0 min(3.8vw, 20px);
+		font-size: min(4.2vw, 17px);
 	}
 	.skills > div,
 	.job,

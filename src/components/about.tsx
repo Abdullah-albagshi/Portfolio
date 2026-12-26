@@ -35,18 +35,20 @@ export function About({ active }: { active: boolean }) {
 			<TwoSides active={active} />
 			<div className='story'>
 				<p className='intro'>{profile.intro}</p>
-				<div className='skills'>
-					{Object.values(skills).map(({ title, main, more }) => (
-						<div key={title}>
-							<h2>{title}</h2>
-							<ul>
-								{[...main, ...more].map((skill) => (
-									<li key={skill}>{skill}</li>
-								))}
-							</ul>
-						</div>
-					))}
-				</div>
+			</div>
+			<div className='skills'>
+				{Object.entries(skills).map(([group, { title, main, more }]) => (
+					<div key={group} className={group}>
+						<h2>{title}</h2>
+						<ul>
+							{[...main, ...more].map((skill) => (
+								<li key={skill}>{skill}</li>
+							))}
+						</ul>
+					</div>
+				))}
+			</div>
+			<div className='story'>
 				<h2>Experience</h2>
 				{jobs.map((job) => (
 					<div className='job' key={job.company}>

@@ -20,6 +20,9 @@ const Title = () => (
 	</>
 );
 
+/** Phones and upright tablets, the same condition as in globals.css */
+const STACKED = '(max-width: 760px), (max-width: 1100px) and (orientation: portrait)';
+
 /** Front end on one side, back end on the other. The edge between them follows the pointer. */
 export function TwoSides({ active }: { active: boolean }) {
 	const box = useRef<HTMLDivElement>(null);
@@ -31,7 +34,7 @@ export function TwoSides({ active }: { active: boolean }) {
 		box.current!.style.setProperty('--split', `${at}%`);
 		edge.current!.setAttribute('aria-valuenow', String(Math.round(at)));
 		// A list leaves before the edge would cut through it
-		const room = innerWidth > 760 ? 23 : 47;
+		const room = matchMedia(STACKED).matches ? 47 : 23;
 		box.current!.toggleAttribute('data-no-front', at < room);
 		box.current!.toggleAttribute('data-no-back', at > 100 - room);
 	};

@@ -9,10 +9,10 @@ export default function NotFound() {
 			<h1>Page not found</h1>
 			<p>The link may be old, or the address has a typo.</p>
 			<div className='actions'>
-				<Link className='button' href='/'>
+				<Link className='button cv' href='/'>
 					Go to the start
 				</Link>
-				<Link className='button line' href='/projects'>
+				<Link className='button' href='/projects'>
 					See the projects
 				</Link>
 			</div>

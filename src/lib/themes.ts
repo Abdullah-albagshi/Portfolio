@@ -1,6 +1,9 @@
 /** The colors of one project: ground, text on it, cover, title outline over the cover, shapes in the blurred backdrop. */
 export type Look = { ground: string; ink: string; cover: string; line: string; shape: string };
-type Theme = { label: string; ground: string; ink: string; looks: Look[] };
+/** Background and text of the colored blocks on About and Contact */
+type Accent = [ground: string, ink: string];
+type Accents = { whatsapp: Accent; cv: Accent; front: Accent; back: Accent; tools: Accent };
+type Theme = { label: string; ground: string; ink: string; accents: Accents; looks: Look[] };
 
 const look = (ground: string, ink: string, cover: string, line: string, shape: string): Look => ({
 	ground,
@@ -14,11 +17,18 @@ const mixed: Theme = {
 	label: 'Mixed',
 	ground: '#ffd02e',
 	ink: '#1b0f3f',
+	accents: {
+		whatsapp: ['#0a7d4c', '#ffffff'],
+		cv: ['#ff9ccb', '#3a0520'],
+		front: ['#ff5b2e', '#1c0a05'],
+		back: ['#2036f5', '#ffffff'],
+		tools: ['#ff9ccb', '#3a0520'],
+	},
 	looks: [
 		look('#0a7d4c', '#ffffff', '#b9f2cd', '#06341f', '#12965d'),
 		look('#e35bff', '#26002e', '#14062b', '#f6dcff', '#cf3df0'),
-		look('#2036f5', '#ffffff', '#ff7a45', '#160a3d', '#4a60ff'),
-		look('#ff5b2e', '#1c0a05', '#4a1fb8', '#ffe0d2', '#ff3a14'),
+		look('#ff7a2f', '#240a02', '#ffe6cc', '#240a02', '#ff9150'),
+		look('#2036f5', '#ffffff', '#0c0a3e', '#dfe4ff', '#4a60ff'),
 		look('#c4f04d', '#07362e', '#ff9ccb', '#07362e', '#a5e02c'),
 		look('#ff9ccb', '#3a0520', '#8a1248', '#ffd9ea', '#ff74b5'),
 	],
@@ -35,6 +45,13 @@ const palette = (label: string, ground: string, ink: string, strong: string, sof
 		label,
 		ground,
 		ink,
+		accents: {
+			whatsapp: [strong, ink],
+			cv: [soft, ink],
+			front: [strong, ink],
+			back: [ink, ground],
+			tools: [soft, ink],
+		},
 		looks: [strong, soft, ground, strong, soft, strong].map((g, i) => {
 			const lightScreens = i % 2 === 0;
 			const shape = `color-mix(in srgb, ${g} 90%, ${ink})`;
@@ -61,10 +78,11 @@ export type ThemeName = keyof typeof themes;
 export const themeNames = Object.keys(themes) as ThemeName[];
 export const isTheme = (name: unknown): name is ThemeName => typeof name === 'string' && name in themes;
 
-const variables = ({ ground, ink, looks }: Theme) =>
+const variables = ({ ground, ink, accents, looks }: Theme) =>
 	[
 		`--sheet:${ground}`,
 		`--sheet-ink:${ink}`,
+		...Object.entries(accents).flatMap(([name, [ground, ink]]) => [`--${name}:${ground}`, `--${name}-ink:${ink}`]),
 		...looks.flatMap((l, i) => [
 			`--ground-${i}:${l.ground}`,
 			`--ink-${i}:${l.ink}`,
