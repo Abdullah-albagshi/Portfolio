@@ -40,7 +40,7 @@ export const jobs: Job[] = [
 		title: 'Senior Frontend Developer',
 		company: 'Tatweer Educational Technologies',
 		years: 'Dec 2025 to now',
-		text: 'Working on Education Gate, the one portal for Ministry of Education services, used by students, parents, teachers and staff. Builds student services such as courses, registration and service guides, and reviews teammates’ code.',
+		text: 'Working on Education Gate, the one portal for Ministry of Education services, used by students, parents, teachers and staff. Builds and improves its web app in React with the wider team, and reviews teammates’ code.',
 	},
 	{ title: 'Senior Frontend Developer', company: 'HUMAIN', years: 'Sep to Dec 2025' },
 	{

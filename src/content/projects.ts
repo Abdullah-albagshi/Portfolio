@@ -41,7 +41,7 @@ export const projects: Project[] = [
 		title: 'Education Gate',
 		lines: ['EDUCATION', 'GATE'],
 		summary:
-			'The one portal for Ministry of Education services in Saudi Arabia, for students, parents, teachers and staff. I work on its student services.',
+			'The one portal for Ministry of Education services in Saudi Arabia, for students, parents, teachers and staff. I help build its web app.',
 		facts: [
 			'Senior Frontend Developer',
 			'Tatweer Educational Technologies',
