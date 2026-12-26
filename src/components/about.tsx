@@ -51,33 +51,31 @@ export function About({ active }: { active: boolean }) {
 			<div className='story'>
 				<h2>Experience</h2>
 				{jobs.map((job) => (
-					<div className='job' key={job.company}>
+					<article className='entry' key={job.company}>
+						<p className='period'>{job.years}</p>
 						<div>
-							<h3>{job.title}</h3>
-							<p>
-								{job.company}, {job.years}
-							</p>
+							<h3>{job.company}</h3>
+							<p className='position'>{job.title}</p>
 						</div>
-						<div>
+						<div className='details'>
 							{job.text && <p>{job.text}</p>}
 							{job.built?.map((item) => (
-								<div className='built' key={item.title}>
+								<div key={item.title}>
 									<h4>{item.title}</h4>
 									<p>{item.text}</p>
 								</div>
 							))}
 						</div>
-					</div>
+					</article>
 				))}
 				<h2 className='apart'>Study</h2>
-				<div className='studies'>
-					{studies.map((study) => (
-						<div key={study.title}>
-							<h3>{study.title}</h3>
-							<p>{study.text}</p>
-						</div>
-					))}
-				</div>
+				{studies.map((study) => (
+					<article className='entry' key={study.title}>
+						<p className='period'>{study.years}</p>
+						<h3>{study.title}</h3>
+						<p className='position'>{study.school}</p>
+					</article>
+				))}
 			</div>
 			<Link className='next to-work' href={paths.work} scroll={false}>
 				<b>PROJECTS</b>
