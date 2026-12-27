@@ -22,12 +22,12 @@ export const skills = {
 	front: {
 		title: 'Front end',
 		main: ['TypeScript', 'React', 'Next.js', 'Angular', 'Redux', 'Tailwind CSS'],
-		more: ['JavaScript', 'React Query', 'Zustand', 'shadcn/ui', 'GSAP', 'Motion', 'Sass', 'Bootstrap'],
+		more: ['Design system', 'JavaScript', 'React Query', 'Zustand', 'shadcn/ui', 'GSAP', 'Motion', 'Sass', 'Bootstrap'],
 	},
 	back: {
 		title: 'Back end',
 		main: ['Node.js', 'NestJS', '.NET Core', 'PostgreSQL', 'MongoDB', 'Supabase'],
-		more: ['System design', 'C#', 'Express', 'Prisma', 'SQL'],
+		more: ['C#', 'Express', 'Prisma', 'SQL'],
 	},
 	tools: {
 		title: 'Tools',
