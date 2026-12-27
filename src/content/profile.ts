@@ -22,7 +22,22 @@ export const skills = {
 	front: {
 		title: 'Front end',
 		main: ['TypeScript', 'React', 'Next.js', 'Angular', 'Redux', 'Tailwind CSS'],
-		more: ['Design system', 'JavaScript', 'React Query', 'Zustand', 'shadcn/ui', 'GSAP', 'Motion', 'Sass', 'Bootstrap'],
+		more: [
+			'Design system',
+			'Micro frontends',
+			'JavaScript',
+			'React Query',
+			'Zustand',
+			'React Hook Form',
+			'Zod',
+			'TanStack Table',
+			'React Router',
+			'shadcn/ui',
+			'GSAP',
+			'Motion',
+			'Sass',
+			'Bootstrap',
+		],
 	},
 	back: {
 		title: 'Back end',
@@ -31,7 +46,7 @@ export const skills = {
 	},
 	tools: {
 		title: 'Tools',
-		main: ['Git', 'Figma', 'Jest', 'Vitest', 'webpack'],
+		main: ['Git', 'Figma', 'Vite', 'Jest', 'Vitest', 'MSW', 'Firebase'],
 		more: [],
 	},
 };
@@ -52,6 +67,14 @@ export const jobs: Job[] = [
 			{
 				title: 'Design system',
 				text: 'Maintaining the shared React components and the Streamline icon set, so every screen looks and works the same way.',
+			},
+			{
+				title: 'Mock API system',
+				text: 'Created it with MSW, so development keeps going when the VPN or the APIs are down.',
+			},
+			{
+				title: 'Product analytics',
+				text: 'Added Firebase tracking, including funnels that show where users drop off.',
 			},
 		],
 	},
