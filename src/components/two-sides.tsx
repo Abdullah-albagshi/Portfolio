@@ -8,6 +8,7 @@ import home from '@/images/home.webp';
 import { reducedMotion } from '@/lib/motion';
 import { ContactButtons } from './contact-buttons';
 import { Browser, Code, Phone } from './screens';
+import { SkillList } from './skill-list';
 
 gsap.registerPlugin(useGSAP);
 
@@ -114,7 +115,7 @@ export function TwoSides({ active }: { active: boolean }) {
 			{[skills.front, skills.back].map(({ title, main }, i) => (
 				<div key={title} className={i ? 'list back' : 'list front'}>
 					<h2>{title}</h2>
-					<p>{main.join(', ')}</p>
+					<SkillList skills={main} />
 				</div>
 			))}
 			<ContactButtons />

@@ -15,7 +15,7 @@ export function SkillList({ skills, small = false }: { skills: string[]; small?:
 					<svg aria-hidden='true'>
 						<use href={`${sprite.src}#${logo(skill)}`} />
 					</svg>
-					{skill}
+					<span>{skill}</span>
 				</li>
 			))}
 		</ul>
