@@ -644,15 +644,28 @@ button {
 .full-name {
 	margin: 0 0 0 -0.03em;
 	font-weight: 900;
+	align-self: flex-start;
+	/* Same letter positions when the intro splits the name */
+	font-kerning: none;
 	font-size: min((100vw - 2 * var(--pad)) / 6.75, 25svh);
 	font-variation-settings: 'wdth' 118;
 	line-height: 0.88;
 	text-transform: uppercase;
 	white-space: nowrap;
 	color: var(--sheet);
-	-webkit-text-stroke: max(5px, 0.7vw) var(--sheet-ink);
+	-webkit-text-stroke: calc(var(--outline, 1) * max(5px, 0.7vw)) var(--sheet-ink);
 	paint-order: stroke fill;
 	pointer-events: none;
+}
+/* Waiting for the intro, see lib/intro.ts */
+[data-intro] :is(.wall, .full-name) {
+	opacity: 0;
+}
+[data-intro] :is(.header, .foot) {
+	visibility: hidden;
+}
+[data-intro] .sheet {
+	overflow: hidden;
 }
 .foot {
 	display: flex;

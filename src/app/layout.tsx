@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { Anybody, Geist_Mono } from 'next/font/google';
 import { fullName, profile } from '@/content/profile';
+import { introScript } from '@/lib/intro-script';
 import { siteUrl } from '@/lib/site-url';
 import { themeCss, themes, themeScript } from '@/lib/themes';
 import './globals.css';
@@ -22,11 +23,11 @@ export const viewport: Viewport = { themeColor: themes.mixed.ground };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
 	return (
-		// The script sets the saved colors before React starts, so the attribute may differ from the server's
+		// The script sets the saved colors and the intro before React starts, so the attributes may differ from the server's
 		<html lang='en' className={`${anybody.variable} ${geistMono.variable}`} suppressHydrationWarning>
 			<head>
 				<style dangerouslySetInnerHTML={{ __html: themeCss }} />
-				<script dangerouslySetInnerHTML={{ __html: themeScript }} />
+				<script dangerouslySetInnerHTML={{ __html: themeScript + ';' + introScript }} />
 			</head>
 			<body>{children}</body>
 		</html>

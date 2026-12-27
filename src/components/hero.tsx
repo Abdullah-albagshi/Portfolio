@@ -19,6 +19,7 @@ import shopList from '@/images/shop-list.webp';
 import stcBilling from '@/images/stc-billing.webp';
 import stcHome from '@/images/stc-home.webp';
 import stcStore from '@/images/stc-store.webp';
+import { endIntro, introWaiting, playIntro } from '@/lib/intro';
 import { reducedMotion } from '@/lib/motion';
 import { ContactButtons } from './contact-buttons';
 import { Browser, Phone } from './screens';
@@ -52,7 +53,7 @@ export function Hero({ active }: { active: boolean }) {
 
 	useGSAP(
 		() => {
-			if (!active) return;
+			if (!active) return endIntro();
 			const el = box.current!;
 			const columns = gsap.utils.toArray<HTMLElement>('.wall > *', el);
 			const still = reducedMotion();
@@ -64,20 +65,25 @@ export function Hero({ active }: { active: boolean }) {
 			};
 			draw();
 			if (still) return;
+			let lit = !introWaiting();
+			const stopIntro = lit ? undefined : playIntro(el, () => void (lit = true));
 			const move = (time: number) => {
 				if (el.closest('.sheet')!.scrollTop > el.offsetHeight) return;
 				const { x, y, time: last } = pointer.current;
 				const idle = time - last > IDLE;
 				light.x += ((idle ? 0.5 + 0.36 * Math.sin(time * 0.55) : x) - light.x) * 0.08;
 				light.y += ((idle ? 0.38 + 0.2 * Math.sin(time * 0.83) : y) - light.y) * 0.08;
-				light.size += (1 - light.size) * 0.04;
+				if (lit) light.size += (1 - light.size) * 0.04;
 				draw();
 				columns.forEach((column, i) => {
 					column.style.transform = `translateY(${(i % 2 ? -1 : 1) * Math.sin(time * 0.12) * 60 - 60}px)`;
 				});
 			};
 			gsap.ticker.add(move);
-			return () => gsap.ticker.remove(move);
+			return () => {
+				gsap.ticker.remove(move);
+				stopIntro?.();
+			};
 		},
 		{ dependencies: [active] },
 	);
