@@ -14,7 +14,10 @@ export const profile = {
 
 export const fullName = `${profile.first} ${profile.last}`;
 
-/** `main` is the short list on the first screen, `more` joins it in the full list below. */
+/**
+ * `main` is the short list on the first screen and the large one in the skills section, `more` is the smaller one below it.
+ * Every skill needs a logo in `src/images/skills.svg`, named after it (see `skill-list.tsx`).
+ */
 export const skills = {
 	front: {
 		title: 'Front end',

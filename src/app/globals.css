@@ -790,13 +790,42 @@ button {
 	padding: 0;
 	display: flex;
 	flex-wrap: wrap;
-	gap: 0 0.55em;
+	gap: 0.22em 0.7em;
 	font-weight: 900;
-	font-size: clamp(30px, 4.6vw, 84px);
+	font-size: clamp(32px, 4.6vw, 84px);
 	line-height: 1.08;
 }
+.skills .small {
+	margin-top: 1.5em;
+	gap: 0.6em 1.3em;
+	font-weight: 700;
+	font-size: clamp(19px, 1.9vw, 34px);
+}
 .skills li {
+	display: flex;
+	align-items: center;
+	gap: 0.26em;
+	white-space: nowrap;
 	transform-origin: 0 50%;
+}
+.skills .small li {
+	gap: 0.4em;
+}
+.skills svg {
+	flex: none;
+	width: 0.86em;
+	height: 0.86em;
+	fill: currentColor;
+	transition: transform 0.45s cubic-bezier(0.34, 1.8, 0.64, 1);
+}
+.skills .small svg {
+	width: 1.15em;
+	height: 1.15em;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+	.skills li:hover svg {
+		transform: rotate(-14deg) scale(1.22);
+	}
 }
 .story h2 {
 	margin-bottom: 4vh;

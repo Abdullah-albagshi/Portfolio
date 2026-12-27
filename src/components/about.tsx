@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useRef } from 'react';
 import { jobs, profile, skills, studies } from '@/content/profile';
 import { paths } from '@/lib/routes';
+import { SkillList } from './skill-list';
 import { TwoSides } from './two-sides';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -16,14 +17,14 @@ export function About({ active }: { active: boolean }) {
 		() => {
 			gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
 				gsap.utils.toArray<HTMLElement>('.skills ul').forEach((list) => {
-					gsap.from(list.children, {
-						scaleX: 0.3,
-						opacity: 0,
-						duration: 0.9,
-						stagger: 0.04,
-						ease: 'expo.out',
-						scrollTrigger: { scroller: sheet.current, trigger: list, start: 'top 88%' },
-					});
+					gsap
+						.timeline({ scrollTrigger: { scroller: sheet.current, trigger: list, start: 'top 88%' } })
+						.from(list.children, { scaleX: 0.3, opacity: 0, duration: 0.9, stagger: 0.04, ease: 'expo.out' })
+						.from(
+							list.querySelectorAll('svg'),
+							{ scale: 0, rotation: -90, duration: 0.8, stagger: 0.04, ease: 'back.out(2)', clearProps: 'all' },
+							0.15,
+						);
 				});
 			});
 		},
@@ -40,11 +41,10 @@ export function About({ active }: { active: boolean }) {
 				{Object.entries(skills).map(([group, { title, main, more }]) => (
 					<div key={group} className={group}>
 						<h2>{title}</h2>
-						<ul>
-							{[...main, ...more].map((skill) => (
-								<li key={skill}>{skill}</li>
-							))}
-						</ul>
+						<div>
+							<SkillList skills={main} />
+							{more.length > 0 && <SkillList skills={more} small />}
+						</div>
 					</div>
 				))}
 			</div>
