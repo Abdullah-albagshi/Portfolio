@@ -1095,3 +1095,36 @@ button {
 		gap: 0 24px;
 	}
 }
+
+/* Phones held sideways: everything on the first screen in one short view, logos only */
+@media (max-height: 520px) and (orientation: landscape) {
+	.hero {
+		min-height: 0;
+		gap: 14px;
+		padding-bottom: 16px;
+	}
+	.full-name {
+		font-size: min((100vw - 2 * var(--pad)) / 6.75, 24svh);
+	}
+	.role {
+		margin-bottom: 10px;
+		white-space: nowrap;
+	}
+	.foot ul {
+		flex-wrap: nowrap;
+		gap: 10px;
+	}
+	.foot li {
+		flex: none;
+	}
+	.wide-only {
+		display: none;
+	}
+	.foot li span {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+	}
+}
