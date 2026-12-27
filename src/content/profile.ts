@@ -3,7 +3,7 @@ export const profile = {
 	last: 'Albagshi',
 	role: 'Full stack developer',
 	intro:
-		'I build web apps end to end, from the database to the screen. Developer since 2021, first at stc and now at Tatweer Educational Technologies.',
+		'I build web apps end to end, from the database to the screen. First at stc, now at Tatweer Educational Technologies.',
 	place: 'Riyadh, Saudi Arabia',
 	email: 'abdullah.albagshi@gmail.com',
 	whatsapp: `https://wa.me/966535287489?text=${encodeURIComponent("Hi Abdullah! I saw your portfolio and I'd love to talk.")}`,
@@ -58,23 +58,23 @@ export const jobs: Job[] = [
 		title: 'Senior Frontend Developer',
 		company: 'Tatweer Educational Technologies',
 		years: 'Dec 2025 to now',
-		text: 'Working on Education Gate, the one portal for Ministry of Education services, used by students, parents, teachers and staff, and on the back office behind it.',
+		text: 'Working on Education Gate, the one portal for Ministry of Education services, and on the back office behind it.',
 		built: [
 			{
 				title: 'Team leadership',
-				text: 'Acting team lead and vice lead, guiding the frontend work and reviewing the team’s code.',
+				text: 'Acting team lead and vice lead, guiding the frontend work and reviewing code.',
 			},
 			{
 				title: 'Design system',
-				text: 'Maintaining the shared React components and the Streamline icon set, so every screen looks and works the same way.',
+				text: 'Maintaining the shared React components and the Streamline icons.',
 			},
 			{
 				title: 'Mock API system',
-				text: 'Created it with MSW, so development keeps going when the VPN or the APIs are down.',
+				text: 'Created it with MSW, so work goes on when the VPN or the APIs are down.',
 			},
 			{
 				title: 'Product analytics',
-				text: 'Added Firebase tracking, including funnels that show where users drop off.',
+				text: 'Added Firebase tracking and funnels that show where users drop off.',
 			},
 		],
 	},
@@ -83,19 +83,19 @@ export const jobs: Job[] = [
 		title: 'Senior Frontend Developer',
 		company: 'stc',
 		years: 'Nov 2021 to Sep 2025',
-		text: 'Joined as a frontend developer and became senior in 2024. Built React features, payments among them, alongside mobile, microservices and design teams, and mentored new colleagues.',
+		text: 'Became senior in 2024. Built React features, payments among them, and mentored new colleagues.',
 		built: [
 			{
 				title: 'Design-to-code generator',
-				text: 'A TypeScript tool that turns Figma designs into React components. It cut development time by 30%.',
+				text: 'Turns Figma designs into React components. It cut development time by 30%.',
 			},
 			{
 				title: 'Robo Engine',
-				text: 'A platform for designing and generating enterprise applications, from workflows to microservices and APIs.',
+				text: 'A platform for designing and generating enterprise applications.',
 			},
 			{
 				title: 'Customer Experience Portal',
-				text: 'The rebuild of stc Business, with a new identity, interface and features. It is live for stc business customers.',
+				text: 'The rebuild of stc Business, now live for its customers.',
 			},
 		],
 	},

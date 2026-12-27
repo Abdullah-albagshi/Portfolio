@@ -48,7 +48,7 @@ export function ProjectPage({ index, active }: { index: number; active: boolean 
 							key={poster.src}
 							src={poster}
 							alt={`${title} screens on phones and tablets`}
-							sizes='(max-width: 760px) 94vw, 580px'
+							sizes='(max-width: 1040px) 47vw, 480px'
 						/>
 					))}
 				</div>
@@ -60,11 +60,11 @@ export function ProjectPage({ index, active }: { index: number; active: boolean 
 			>
 				{gallery.kind === 'phones' &&
 					gallery.images.map((image) => (
-						<Phone key={image.src} image={image} alt={`${title} app screen`} sizes='(max-width: 760px) 44vw, 280px' />
+						<Phone key={image.src} image={image} alt={`${title} app screen`} sizes='(max-width: 760px) 30vw, 190px' />
 					))}
 				{gallery.kind === 'screens' &&
 					gallery.images.map((image) => (
-						<Browser key={image.src} image={image} alt={`${title} website`} sizes='(max-width: 1240px) 94vw, 1160px' />
+						<Browser key={image.src} image={image} alt={`${title} website`} sizes='(max-width: 1040px) 94vw, 990px' />
 					))}
 				{gallery.kind === 'code' && gallery.snippets.map((snippet) => <Code key={snippet.file} snippet={snippet} />)}
 			</div>

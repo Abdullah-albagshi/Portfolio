@@ -27,7 +27,7 @@ export function ElasticWords({ words, active }: { words: string[]; active: boole
 				rows.forEach(({ row }) => (row.style.transform = ''));
 				heading.style.fontSize = '100px';
 				const width = Math.max(...rows.map(({ row }) => row.offsetWidth));
-				heading.style.fontSize = `${Math.min((100 * heading.clientWidth) / width, innerHeight * (isSmall() ? 0.125 : 0.2))}px`;
+				heading.style.fontSize = `${Math.min((100 * heading.clientWidth) / width, innerHeight * (isSmall() ? 0.125 : 0.17))}px`;
 				full = Math.max(...rows.map(({ row }) => row.offsetWidth));
 			};
 			const listen = new AbortController();
