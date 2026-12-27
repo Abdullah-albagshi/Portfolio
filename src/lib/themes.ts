@@ -15,10 +15,10 @@ const look = (ground: string, ink: string, cover: string, line: string, shape: s
 
 const mixed: Theme = {
 	label: 'Mixed',
-	ground: '#ffd02e',
-	ink: '#1b0f3f',
+	ground: '#0f5c56',
+	ink: '#fbe9d0',
 	accents: {
-		whatsapp: ['#0a7d4c', '#ffffff'],
+		whatsapp: ['#2fd17a', '#052e1c'],
 		cv: ['#ff9ccb', '#3a0520'],
 		front: ['#ff5b2e', '#1c0a05'],
 		back: ['#2036f5', '#ffffff'],
