@@ -4,9 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Link from 'next/link';
 import { useRef } from 'react';
 import { jobs, profile, skills, studies } from '@/content/profile';
-import { projects } from '@/content/projects';
-import { paths, projectPath } from '@/lib/routes';
-import { Art } from './art';
+import { paths } from '@/lib/routes';
 import { SkillList } from './skill-list';
 import { TwoSides } from './two-sides';
 
@@ -27,16 +25,6 @@ export function About({ active }: { active: boolean }) {
 				onToggle: ({ isActive }) => site.classList.toggle('named', isActive),
 			});
 			gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
-				gsap.utils.toArray<HTMLElement>('.card').forEach((card) => {
-					gsap.from(card.querySelectorAll('.layers > *'), {
-						yPercent: 45,
-						opacity: 0,
-						duration: 1.1,
-						stagger: 0.08,
-						ease: 'expo.out',
-						scrollTrigger: { scroller: sheet.current, trigger: card, start: 'top 85%' },
-					});
-				});
 				gsap.utils.toArray<HTMLElement>('.skills ul').forEach((list) => {
 					gsap
 						.timeline({ scrollTrigger: { scroller: sheet.current, trigger: list, start: 'top 88%' } })
@@ -55,18 +43,6 @@ export function About({ active }: { active: boolean }) {
 	return (
 		<section ref={sheet} className='sheet about' aria-label='About' tabIndex={-1} inert={!active}>
 			<TwoSides active={active} />
-			<div className='story projects'>
-				<h2>Projects</h2>
-				<div className='cards'>
-					{projects.map(({ slug, title, summary, cover }, i) => (
-						<Link key={slug} className='card' href={projectPath(i)} scroll={false}>
-							<Art art={cover} index={i} />
-							<h3>{title}</h3>
-							<p>{summary}</p>
-						</Link>
-					))}
-				</div>
-			</div>
 			<div className='story'>
 				<p className='intro'>{profile.intro}</p>
 			</div>
