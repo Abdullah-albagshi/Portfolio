@@ -19,7 +19,7 @@ export const skills = {
 	front: {
 		title: 'Front end',
 		main: ['TypeScript', 'React', 'Next.js', 'Angular', 'Redux', 'Tailwind CSS'],
-		more: ['JavaScript', 'React Query', 'Zustand', 'shadcn/ui', 'Sass', 'Bootstrap'],
+		more: ['JavaScript', 'React Query', 'Zustand', 'shadcn/ui', 'GSAP', 'Motion', 'Sass', 'Bootstrap'],
 	},
 	back: {
 		title: 'Back end',
