@@ -37,17 +37,6 @@ export function About({ active }: { active: boolean }) {
 			<div className='story'>
 				<p className='intro'>{profile.intro}</p>
 			</div>
-			<div className='skills'>
-				{Object.entries(skills).map(([group, { title, main, more }]) => (
-					<div key={group} className={group}>
-						<h2>{title}</h2>
-						<div>
-							<SkillList skills={main} />
-							{more.length > 0 && <SkillList skills={more} small />}
-						</div>
-					</div>
-				))}
-			</div>
 			<div className='story'>
 				<h2>Experience</h2>
 				{jobs.map((job) => (
@@ -75,6 +64,17 @@ export function About({ active }: { active: boolean }) {
 						<h3>{study.title}</h3>
 						<p className='position'>{study.school}</p>
 					</article>
+				))}
+			</div>
+			<div className='skills'>
+				{Object.entries(skills).map(([group, { title, main, more }]) => (
+					<div key={group} className={group}>
+						<h2>{title}</h2>
+						<div>
+							<SkillList skills={main} />
+							{more.length > 0 && <SkillList skills={more} small />}
+						</div>
+					</div>
 				))}
 			</div>
 			<Link className='next to-work' href={paths.work} scroll={false}>

@@ -614,6 +614,16 @@ button {
 	font-size: clamp(22px, 2.6vw, 44px);
 	line-height: 1;
 }
+.work-now {
+	position: absolute;
+	left: var(--pad);
+	top: calc(var(--top) + 8.4vw + clamp(22px, 2.6vw, 44px) + 16px);
+	width: 17%;
+	margin: 0;
+	font-weight: 700;
+	font-size: clamp(16px, 1.35vw, 22px);
+	line-height: 1.3;
+}
 .collage {
 	position: absolute;
 	left: 24%;
@@ -1005,13 +1015,19 @@ button {
 	.role {
 		top: calc(94px + 27vw);
 	}
+	.work-now {
+		top: calc(124px + 27vw);
+		width: min(100vw - 2 * var(--pad), 24em);
+		font-size: 16px;
+	}
 	.collage {
 		left: var(--pad);
 		right: auto;
-		top: calc(150px + 27vw);
+		top: calc(190px + 27vw);
 		bottom: auto;
-		width: min(100vw - 2 * var(--pad), 44svh);
-		height: min(52vw, 24svh);
+		--room: calc(max(100svh, 600px) - 27vw - 440px);
+		width: min(100vw - 2 * var(--pad), 44svh, 1.85 * var(--room));
+		height: min(52vw, 24svh, var(--room));
 	}
 	.collage .phone {
 		width: 27%;
@@ -1033,7 +1049,7 @@ button {
 		left: var(--pad);
 	}
 	.edge i {
-		top: calc(150px + 27vw + 13svh);
+		top: calc(190px + 27vw + min(13svh, (max(100svh, 600px) - 27vw - 440px) / 2));
 	}
 }
 @media (max-width: 760px) {
