@@ -62,7 +62,7 @@ export const jobs: Job[] = [
 		built: [
 			{
 				title: 'Team leadership',
-				text: 'Acting team lead and vice lead: guiding the frontend work, supporting teammates and reviewing their code.',
+				text: 'Acting team lead and vice lead, guiding the frontend work and reviewing the team’s code.',
 			},
 			{
 				title: 'Design system',

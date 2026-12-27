@@ -68,7 +68,7 @@ export const projects: Project[] = [
 		slug: 'our-home',
 		title: 'Our Home',
 		lines: ['OUR HOME'],
-		summary: 'A shared home app for a family: groceries, spending, warranties, to-dos and chat.',
+		summary: 'A home app for families to share groceries, spending, warranties, to-dos and chat.',
 		facts: ['Next.js', 'Supabase', 'Tailwind CSS'],
 		site: 'https://home-app-orcin.vercel.app/',
 		code: 'https://github.com/Abdullah-albagshi/Our-Home',
