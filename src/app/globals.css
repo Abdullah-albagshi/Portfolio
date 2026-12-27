@@ -103,6 +103,8 @@ button {
 	display: flex;
 	align-items: center;
 	min-height: 44px;
+	/* The font sits high in its line, so this puts the capitals in the middle */
+	padding-top: 0.17em;
 	font-weight: 700;
 	text-decoration: none;
 }
@@ -114,7 +116,7 @@ button {
 }
 .pill {
 	background: currentColor;
-	padding: 0 20px;
+	padding-inline: 20px;
 	border-radius: 22px;
 }
 .pill span {
@@ -583,7 +585,7 @@ button {
 	display: inline-flex;
 	align-items: center;
 	min-height: 52px;
-	padding: 0 24px;
+	padding: 0.24em 24px 0;
 	border-radius: 26px;
 	font-weight: 800;
 	font-size: 18px;
@@ -644,7 +646,8 @@ button {
 .side.front .collage {
 	margin-left: -3vw;
 	overflow: clip;
-	mask-image: linear-gradient(transparent, #000 12%);
+	mask-image: linear-gradient(transparent, #000 12%), linear-gradient(90deg, transparent, #000 9%);
+	mask-composite: intersect;
 }
 .wall {
 	inset: -8% 0 auto calc(2% + 3vw);
@@ -1049,18 +1052,31 @@ button {
 	.role {
 		top: calc(94px + 27vw);
 	}
-	.collage {
-		left: var(--pad);
-		right: auto;
+	/* The pictures fill what the name, the lists and the buttons leave free */
+	.two-sides {
+		--tall: calc(max(100svh, 600px) - 27vw - 444px);
+	}
+	.collage,
+	.side.front .collage {
+		left: 0;
+		right: 0;
 		top: calc(144px + 27vw);
 		bottom: auto;
-		--room: calc(max(100svh, 600px) - 27vw - 394px);
-		width: min(100vw - 2 * var(--pad), 44svh, 1.85 * var(--room));
-		--tall: min(52vw, 24svh, var(--room));
 		height: var(--tall);
+		margin: 0;
+	}
+	.side.front .collage {
+		mask-image: linear-gradient(transparent, #000 10% 90%, transparent);
+	}
+	.wall {
+		inset: -10% -8% auto -3%;
+	}
+	.side.back .collage {
+		left: 6%;
+		right: 6%;
 	}
 	.collage .code pre {
-		max-height: calc(0.76 * var(--tall) - 26px);
+		max-height: calc(0.52 * var(--tall) - 14px);
 	}
 	.two-sides .list {
 		bottom: 96px;
@@ -1076,7 +1092,7 @@ button {
 		left: var(--pad);
 	}
 	.edge i {
-		top: calc(144px + 27vw + min(13svh, (max(100svh, 600px) - 27vw - 394px) / 2));
+		top: calc(144px + 27vw + var(--tall) / 2);
 	}
 }
 @media (max-width: 760px) {
@@ -1087,7 +1103,7 @@ button {
 		font-size: min(3.8vw, 15px);
 	}
 	.pill {
-		padding: 0 14px;
+		padding-inline: 14px;
 	}
 	.picker {
 		margin-left: -8px;
@@ -1152,7 +1168,7 @@ button {
 		gap: 8px;
 	}
 	.button {
-		padding: 0 min(3.8vw, 20px);
+		padding-inline: min(3.8vw, 20px);
 		font-size: min(4.2vw, 17px);
 	}
 	.skills > div,
@@ -1199,6 +1215,9 @@ button {
 
 /* Short phones have room for the logos only */
 @media (max-width: 760px) and (max-height: 780px) {
+	.two-sides {
+		--tall: calc(max(100svh, 600px) - 27vw - 367px);
+	}
 	.list ul {
 		display: grid;
 		grid-template-columns: repeat(3, max-content);

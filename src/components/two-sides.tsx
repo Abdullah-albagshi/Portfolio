@@ -57,7 +57,7 @@ export function TwoSides({ active }: { active: boolean }) {
 		box.current!.style.setProperty('--split', `${at}%`);
 		edge.current!.setAttribute('aria-valuenow', String(Math.round(at)));
 		// A list leaves before the edge would cut through it
-		const room = matchMedia(STACKED).matches ? 47 : 23;
+		const room = matchMedia(STACKED).matches ? 42 : 23;
 		box.current!.toggleAttribute('data-no-front', at < room);
 		box.current!.toggleAttribute('data-no-back', at > 100 - room);
 	};
@@ -94,10 +94,11 @@ export function TwoSides({ active }: { active: boolean }) {
 			});
 			// Until someone takes hold of it, the edge sways a little
 			let ease = 0;
+			const reach = matchMedia(STACKED).matches ? 5 : 9;
 			const sway = (time: number) => {
 				if (state.touched || gsap.isTweening(state)) return void (ease = 0);
 				ease = Math.min(1, ease + 0.01);
-				state.at = 50 + Math.sin(time * 0.7) * 9 * ease;
+				state.at = 50 + Math.sin(time * 0.7) * reach * ease;
 				draw();
 			};
 			gsap.ticker.add(sway);
