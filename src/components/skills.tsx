@@ -15,7 +15,7 @@ const PAUSE = 1.4;
 /** Steps along the list, so that all three groups get their turn */
 const STEP = 7;
 
-/** Logos by group. The skill in focus is written large, and the focus moves on until someone picks a logo. */
+/** Logos in a row for each group. The skill in focus is written large, and the focus moves on until someone picks a logo. */
 export function Skills({ active }: { active: boolean }) {
 	const box = useRef<HTMLDivElement>(null);
 	const label = useRef<HTMLElement>(null);
@@ -67,13 +67,13 @@ export function Skills({ active }: { active: boolean }) {
 								<li key={name}>
 									<button
 										type='button'
-										aria-label={name}
 										data-now={name === current || undefined}
 										onPointerEnter={() => pick(name)}
 										onFocus={() => pick(name)}
 										onClick={() => pick(name)}
 									>
 										<SkillLogo name={name} />
+										{name}
 									</button>
 								</li>
 							))}

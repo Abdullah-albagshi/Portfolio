@@ -756,51 +756,57 @@ button {
 	font-weight: inherit;
 	font-variation-settings: 'wdth' var(--w, 118);
 }
-/* Ten, five and four logos in a row on wide screens */
-.skill-groups {
+.skill-groups > div {
 	display: grid;
-	grid-template-columns: 19fr 10fr 8fr;
-	gap: 14px 40px;
+	grid-template-columns: 1fr 5fr;
+	gap: 10px 3%;
+	padding: 18px 0 20px;
+	border-top: 2px solid;
+}
+.skill-groups > :last-child {
+	border-bottom: 2px solid;
 }
 .skill-groups h3 {
 	margin: 0;
-	padding: 12px 0;
-	border-top: 2px solid;
-	font-size: 18px;
-	font-weight: 700;
-	line-height: 1.2;
+	padding-top: 12px;
+	font-size: clamp(20px, 1.6vw, 23px);
+	font-weight: 900;
+	line-height: 1.15;
+	font-variation-settings: 'wdth' 112;
 }
 .skill-groups ul {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 4px;
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
+	gap: 14px 4px;
 	list-style: none;
-	margin: 0 0 0 -9px;
+	margin: 0;
 	padding: 0;
 }
 .skill-groups button {
-	display: grid;
-	place-items: center;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 4px;
+	width: 100%;
+	font-size: 14px;
+	font-weight: 700;
+	line-height: 1.15;
+	text-align: center;
+}
+.skill-groups svg {
+	flex: none;
 	width: 50px;
 	height: 50px;
+	padding: 8px;
 	border-radius: 14px;
+	fill: currentColor;
 	transition:
 		background 0.3s,
 		color 0.3s;
 }
-.skill-groups [data-now] {
+.skill-groups [data-now] svg {
 	background: var(--sheet-ink);
 	color: var(--sheet);
-}
-.skill-groups svg {
-	width: 32px;
-	height: 32px;
-	fill: currentColor;
-	opacity: 0.7;
-	transition: opacity 0.3s;
-}
-.skill-groups [data-now] svg {
-	opacity: 1;
 }
 .story h2,
 .skills h2 {
@@ -989,8 +995,11 @@ button {
 	.full-name {
 		--fit: 6.75;
 	}
-	.skill-groups {
+	.skill-groups > div {
 		grid-template-columns: 1fr;
+	}
+	.skill-groups h3 {
+		padding-top: 0;
 	}
 	[data-kind='phones'] {
 		grid-template-columns: repeat(3, minmax(0, 190px));
@@ -1089,14 +1098,21 @@ button {
 	.gallery .phone {
 		width: calc((100% - 24px) / 3);
 	}
+	.skill-groups > div {
+		padding: 12px 0 16px;
+	}
 	.skill-groups ul {
-		display: grid;
-		grid-template-columns: repeat(7, minmax(0, 1fr));
-		margin-right: -9px;
+		grid-template-columns: repeat(5, minmax(0, 1fr));
+		gap: 10px 4px;
 	}
 	.skill-groups button {
-		width: 100%;
-		max-width: 50px;
+		gap: 2px;
+		font-size: 12px;
+		font-variation-settings: 'wdth' 76;
+	}
+	.skill-groups svg {
+		width: 44px;
+		height: 44px;
 	}
 	.entry,
 	.details {
