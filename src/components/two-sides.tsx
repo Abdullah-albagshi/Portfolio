@@ -33,7 +33,6 @@ const Title = () => (
 			{profile.first} <span>{profile.last}</span>
 		</p>
 		<p className='role'>{profile.role}</p>
-		<p className='work-now'>{profile.work}</p>
 	</>
 );
 
@@ -123,7 +122,6 @@ export function TwoSides({ active }: { active: boolean }) {
 			<h1 className='sr-only'>
 				{fullName}, {profile.role}
 			</h1>
-			<p className='sr-only'>{profile.work}</p>
 			<div className='side front' aria-hidden='true'>
 				<Title />
 				<div className='collage'>
