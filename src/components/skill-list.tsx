@@ -7,14 +7,18 @@ const logo = (skill: string) =>
 		.replace('#', 'sharp')
 		.replace(/[^a-z]/g, '');
 
-export function SkillList({ skills, small = false }: { skills: string[]; small?: boolean }) {
+export const SkillLogo = ({ name }: { name: string }) => (
+	<svg aria-hidden='true'>
+		<use href={`${sprite.src}#${logo(name)}`} />
+	</svg>
+);
+
+export function SkillList({ skills }: { skills: string[] }) {
 	return (
-		<ul className={small ? 'small' : undefined}>
+		<ul>
 			{skills.map((skill) => (
 				<li key={skill}>
-					<svg aria-hidden='true'>
-						<use href={`${sprite.src}#${logo(skill)}`} />
-					</svg>
+					<SkillLogo name={skill} />
 					<span>{skill}</span>
 				</li>
 			))}

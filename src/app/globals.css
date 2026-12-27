@@ -733,83 +733,78 @@ button {
 	font-weight: 700;
 	text-wrap: pretty;
 }
-.story h2,
-.skills h2 {
-	margin: 0 0 12px;
+.skills {
+	padding: 0 var(--pad) var(--gap);
+}
+/* Stays under the header while the logos below it scroll */
+.skill-name {
+	position: sticky;
+	z-index: 1;
+	top: calc(44px + 2 * clamp(8px, 1.6vw, 24px));
+	background: var(--sheet);
+	margin: 0 0 24px;
+	height: 1.05em;
+	overflow: clip;
+	font-size: min((100vw - 2 * var(--pad)) / 12.8, 94px);
+	font-weight: 900;
+	line-height: 1.05;
+	text-transform: uppercase;
+	white-space: nowrap;
+}
+.skill-name b {
+	display: block;
+	font-weight: inherit;
+	font-variation-settings: 'wdth' var(--w, 118);
+}
+/* Ten, five and four logos in a row on wide screens */
+.skill-groups {
+	display: grid;
+	grid-template-columns: 19fr 10fr 8fr;
+	gap: 14px 40px;
+}
+.skill-groups h3 {
+	margin: 0;
+	padding: 12px 0;
+	border-top: 2px solid;
 	font-size: 18px;
 	font-weight: 700;
 	line-height: 1.2;
 }
-.skills {
-	display: grid;
-	grid-template-columns: 1.6fr 1.2fr 1fr;
-	gap: 12px;
-	padding: 0 var(--pad) var(--gap);
-	overflow: clip;
-}
-.skills > div {
-	padding: 24px clamp(20px, 2vw, 28px) 28px;
-	border-radius: 20px;
-	background: var(--fill);
-	color: var(--text);
-}
-.skills .front {
-	--fill: var(--front);
-	--text: var(--front-ink);
-}
-.skills .back {
-	--fill: var(--back);
-	--text: var(--back-ink);
-}
-.skills .tools {
-	--fill: var(--tools);
-	--text: var(--tools-ink);
-}
-.skills ul {
-	list-style: none;
-	margin: 0;
-	padding: 0;
+.skill-groups ul {
 	display: flex;
 	flex-wrap: wrap;
-	gap: 0.22em 0.7em;
-	font-weight: 900;
-	font-size: clamp(21px, 1.8vw, 26px);
-	line-height: 1.15;
+	gap: 4px;
+	list-style: none;
+	margin: 0 0 0 -9px;
+	padding: 0;
 }
-.skills .small {
-	margin-top: 1.1em;
-	gap: 0.45em 1.1em;
-	font-weight: 700;
-	font-size: clamp(15px, 1.1vw, 16px);
+.skill-groups button {
+	display: grid;
+	place-items: center;
+	width: 50px;
+	height: 50px;
+	border-radius: 14px;
+	transition:
+		background 0.3s,
+		color 0.3s;
 }
-.skills li {
-	display: flex;
-	align-items: center;
-	gap: 0.26em;
-	white-space: nowrap;
-	transform-origin: 0 50%;
+.skill-groups [data-now] {
+	background: var(--sheet-ink);
+	color: var(--sheet);
 }
-.skills .small li {
-	gap: 0.4em;
-}
-.skills svg {
-	flex: none;
-	width: 0.86em;
-	height: 0.86em;
+.skill-groups svg {
+	width: 32px;
+	height: 32px;
 	fill: currentColor;
-	transition: transform 0.45s cubic-bezier(0.34, 1.8, 0.64, 1);
+	opacity: 0.7;
+	transition: opacity 0.3s;
 }
-.skills .small svg {
-	width: 1.15em;
-	height: 1.15em;
+.skill-groups [data-now] svg {
+	opacity: 1;
 }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-	.skills li:hover svg {
-		transform: rotate(-14deg) scale(1.22);
-	}
-}
-.story h2 {
-	margin-bottom: 16px;
+.story h2,
+.skills h2 {
+	margin: 0 0 16px;
 	font-size: clamp(28px, 2.9vw, 42px);
 	font-weight: 900;
 	line-height: 1;
@@ -994,7 +989,7 @@ button {
 	.full-name {
 		--fit: 6.75;
 	}
-	.skills {
+	.skill-groups {
 		grid-template-columns: 1fr;
 	}
 	[data-kind='phones'] {
@@ -1093,6 +1088,15 @@ button {
 	}
 	.gallery .phone {
 		width: calc((100% - 24px) / 3);
+	}
+	.skill-groups ul {
+		display: grid;
+		grid-template-columns: repeat(7, minmax(0, 1fr));
+		margin-right: -9px;
+	}
+	.skill-groups button {
+		width: 100%;
+		max-width: 50px;
 	}
 	.entry,
 	.details {

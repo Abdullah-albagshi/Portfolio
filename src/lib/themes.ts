@@ -1,8 +1,8 @@
 /** The colors of one project: ground, text on it, cover, title outline over the cover, shapes in the blurred backdrop. */
 export type Look = { ground: string; ink: string; cover: string; line: string; shape: string };
-/** Background and text of the colored blocks on About and Contact */
+/** Background and text of the colored buttons on About and Contact */
 type Accent = [ground: string, ink: string];
-type Accents = { whatsapp: Accent; cv: Accent; front: Accent; back: Accent; tools: Accent };
+type Accents = { whatsapp: Accent; cv: Accent };
 type Theme = { label: string; ground: string; ink: string; accents: Accents; looks: Look[] };
 
 const look = (ground: string, ink: string, cover: string, line: string, shape: string): Look => ({
@@ -20,9 +20,6 @@ const mixed: Theme = {
 	accents: {
 		whatsapp: ['#2fd17a', '#052e1c'],
 		cv: ['#ff9ccb', '#3a0520'],
-		front: ['#fbe9d0', '#0f5c56'],
-		back: ['#17756a', '#fff6e8'],
-		tools: ['#0a423e', '#fbe9d0'],
 	},
 	looks: [
 		look('#0a7d4c', '#ffffff', '#b9f2cd', '#06341f', '#12965d'),
@@ -48,9 +45,6 @@ const palette = (label: string, ground: string, ink: string, strong: string, sof
 		accents: {
 			whatsapp: [strong, ink],
 			cv: [soft, ink],
-			front: [ink, ground],
-			back: [strong, ink],
-			tools: [soft, ink],
 		},
 		looks: [strong, soft, ground, strong, soft, strong].map((g, i) => {
 			const lightScreens = i % 2 === 0;

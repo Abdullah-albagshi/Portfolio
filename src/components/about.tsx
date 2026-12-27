@@ -3,10 +3,10 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Link from 'next/link';
 import { useRef } from 'react';
-import { jobs, profile, skills, studies } from '@/content/profile';
+import { jobs, profile, studies } from '@/content/profile';
 import { paths } from '@/lib/routes';
 import { Hero } from './hero';
-import { SkillList } from './skill-list';
+import { Skills } from './skills';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -23,18 +23,6 @@ export function About({ active }: { active: boolean }) {
 				start: 'bottom 80px',
 				end: () => ScrollTrigger.maxScroll(sheet.current!) + 1,
 				onToggle: ({ isActive }) => site.classList.toggle('named', isActive),
-			});
-			gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
-				gsap.utils.toArray<HTMLElement>('.skills ul').forEach((list) => {
-					gsap
-						.timeline({ scrollTrigger: { scroller: sheet.current, trigger: list, start: 'top 88%' } })
-						.from(list.children, { scaleX: 0.3, opacity: 0, duration: 0.9, stagger: 0.04, ease: 'expo.out' })
-						.from(
-							list.querySelectorAll('svg'),
-							{ scale: 0, rotation: -90, duration: 0.8, stagger: 0.04, ease: 'back.out(2)', clearProps: 'all' },
-							0.15,
-						);
-				});
 			});
 		},
 		{ scope: sheet },
@@ -75,17 +63,7 @@ export function About({ active }: { active: boolean }) {
 					</article>
 				))}
 			</div>
-			<div className='skills'>
-				{Object.entries(skills).map(([group, { title, main, more }]) => (
-					<div key={group} className={group}>
-						<h2>{title}</h2>
-						<div>
-							<SkillList skills={main} />
-							{more.length > 0 && <SkillList skills={more} small />}
-						</div>
-					</div>
-				))}
-			</div>
+			<Skills active={active} />
 			<Link className='next to-work' href={paths.work} scroll={false}>
 				<b>PROJECTS</b>
 			</Link>
