@@ -273,11 +273,18 @@ export function createMotion(root: HTMLElement, { route, commit, navigate }: Opt
 				delay: 0.15,
 				ease: 'power3.out',
 			});
+			// Every other column moves faster. A column moves as one, so its screens never overlap.
+			const drift = (el: HTMLElement) => {
+				const gallery = el.parentElement!;
+				if (gallery.dataset.kind !== 'phones') return 0;
+				const first = gallery.firstElementChild as HTMLElement;
+				return Math.round((el.offsetLeft - first.offsetLeft) / el.offsetWidth) % 2;
+			};
 			gsap.fromTo(
 				'.gallery > *',
-				{ y: (i: number) => 90 + (i % 2) * 130 },
+				{ y: (_: number, el: HTMLElement) => 90 + drift(el) * 130 },
 				{
-					y: (i: number) => -20 - (i % 2) * 70,
+					y: (_: number, el: HTMLElement) => -20 - drift(el) * 70,
 					ease: 'none',
 					scrollTrigger: { trigger: '.gallery', start: 'top bottom', end: 'bottom top', scrub: 0.6 },
 				},

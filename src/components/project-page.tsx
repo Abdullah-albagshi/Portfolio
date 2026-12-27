@@ -40,16 +40,20 @@ export function ProjectPage({ index, active }: { index: number; active: boolean 
 					</Link>
 				</div>
 			</div>
-			<div className='gallery'>
+			<div
+				className='gallery'
+				data-kind={gallery.kind}
+				data-columns={gallery.kind === 'phones' && gallery.images.length % 4 === 0 ? 4 : undefined}
+			>
 				{gallery.kind === 'phones' &&
 					gallery.images.map((image) => (
-						<Phone key={image.src} image={image} alt={`${title} app screen`} sizes='(max-width: 760px) 30vw, 280px' />
+						<Phone key={image.src} image={image} alt={`${title} app screen`} sizes='(max-width: 760px) 44vw, 280px' />
 					))}
 				{gallery.kind === 'screens' &&
 					gallery.images.map((image) => (
-						<Browser key={image.src} image={image} alt={`${title} website`} sizes='(max-width: 1120px) 94vw, 1080px' />
+						<Browser key={image.src} image={image} alt={`${title} website`} sizes='(max-width: 1240px) 94vw, 1160px' />
 					))}
-				{gallery.kind === 'code' && <Code snippet={gallery.snippets[0]} />}
+				{gallery.kind === 'code' && gallery.snippets.map((snippet) => <Code key={snippet.file} snippet={snippet} />)}
 			</div>
 			<Link className='next' href={next ? projectPath(index + 1) : paths.contact} scroll={false} style={nextColors}>
 				{next && <span>Next project</span>}

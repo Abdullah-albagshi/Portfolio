@@ -15,6 +15,15 @@ export function About({ active }: { active: boolean }) {
 
 	useGSAP(
 		() => {
+			// The header shows the name once the big one has scrolled under it
+			const site = sheet.current!.closest('.site')!;
+			ScrollTrigger.create({
+				scroller: sheet.current,
+				trigger: '.full-name',
+				start: 'bottom 80px',
+				end: () => ScrollTrigger.maxScroll(sheet.current!) + 1,
+				onToggle: ({ isActive }) => site.classList.toggle('named', isActive),
+			});
 			gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
 				gsap.utils.toArray<HTMLElement>('.skills ul').forEach((list) => {
 					gsap

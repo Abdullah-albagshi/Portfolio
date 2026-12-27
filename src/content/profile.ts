@@ -2,7 +2,7 @@ export const profile = {
 	first: 'Abdullah',
 	last: 'Albagshi',
 	role: 'Full stack developer',
-	work: 'Senior Frontend Developer at Tatweer, before that at stc',
+	work: 'Building Education Gate at Tatweer, after nearly four years at stc',
 	intro:
 		'I build web apps end to end, from the database to the screen. Developer since 2021, first at stc and now at Tatweer Educational Technologies.',
 	place: 'Riyadh, Saudi Arabia',
