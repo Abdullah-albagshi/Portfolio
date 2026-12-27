@@ -489,6 +489,17 @@ button {
 	width: min(100vw - 2 * var(--pad), 980px);
 	--code-size: clamp(11px, 1.25vw, 18px);
 }
+.posters {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 580px));
+	justify-content: center;
+	padding: 0 var(--pad) 3vw;
+}
+.posters img {
+	display: block;
+	width: 100%;
+	height: auto;
+}
 .next {
 	display: block;
 	overflow: clip;
@@ -641,15 +652,25 @@ button {
 .collage > * {
 	position: absolute;
 }
-.collage .browser {
-	width: 86%;
+.side.front .collage {
+	margin-left: -3vw;
+	overflow: clip;
+	mask-image: linear-gradient(transparent, #000 12%);
+}
+.wall {
+	inset: -8% 0 auto calc(2% + 3vw);
+	display: grid;
+	grid-template-columns: 38fr 19fr 38fr;
+	align-items: start;
+	gap: 3%;
 	rotate: -4deg;
 }
-.collage .phone {
-	right: 2%;
-	top: 12%;
-	width: min(25%, 190px);
-	rotate: 6deg;
+.wall > * {
+	will-change: transform;
+}
+.wall :is(.browser, .phone) {
+	width: 100%;
+	margin-bottom: 1.2vw;
 }
 .collage .code {
 	--code-size: clamp(10px, 0.95vw, 15px);
@@ -771,6 +792,38 @@ button {
 }
 
 /* The rest of About */
+.cards {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 56px 32px;
+}
+.card {
+	color: inherit;
+	text-decoration: none;
+}
+.card .art {
+	position: relative;
+	aspect-ratio: 16 / 10;
+	overflow: clip;
+	margin-bottom: 20px;
+}
+.card .layers {
+	transition: scale 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.card:is(:hover, :focus-visible) .layers {
+	scale: 1.05;
+}
+.card:focus-visible {
+	outline-offset: 6px;
+}
+.card:is(:hover, :focus-visible) h3 {
+	text-decoration: underline;
+	text-decoration-thickness: 3px;
+	text-underline-offset: 6px;
+}
+.story .card p {
+	margin-top: 8px;
+}
 .story {
 	padding: 12vh var(--pad);
 }
@@ -1054,9 +1107,6 @@ button {
 		--tall: min(52vw, 24svh, var(--room));
 		height: var(--tall);
 	}
-	.collage .phone {
-		width: 27%;
-	}
 	.collage .code pre {
 		max-height: calc(0.76 * var(--tall) - 26px);
 	}
@@ -1139,6 +1189,13 @@ button {
 	[data-kind='screens'] {
 		grid-template-columns: minmax(0, 1fr);
 		gap: 24px;
+	}
+	.posters,
+	.cards {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.cards {
+		gap: 40px;
 	}
 	.wide-only {
 		display: none;

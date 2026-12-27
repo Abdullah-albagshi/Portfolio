@@ -21,7 +21,11 @@ import shopItem from '@/images/shop-item.webp';
 import shopLamp from '@/images/shop-lamp.webp';
 import shopList from '@/images/shop-list.webp';
 import shopping from '@/images/shopping.webp';
+import stcBilling from '@/images/stc-billing.webp';
+import stcHome from '@/images/stc-home.webp';
 import stcRegister from '@/images/stc-register.webp';
+import stcServices from '@/images/stc-services.webp';
+import stcStore from '@/images/stc-store.webp';
 import stc from '@/images/stc.webp';
 import todos from '@/images/todos.webp';
 import warranties from '@/images/warranties.webp';
@@ -44,6 +48,8 @@ export type Project = {
 	site?: string;
 	code?: string;
 	cover: Art;
+	/** Pictures that join into one long picture, shown before the gallery */
+	posters?: StaticImageData[];
 	gallery: Art;
 };
 
@@ -74,6 +80,7 @@ export const projects: Project[] = [
 		facts: ['Senior Frontend Developer', 'stc', 'React', 'Live in production'],
 		site: 'https://business.stc.com.sa/content/cxp-wp/sa/en/home/login.html',
 		cover: { kind: 'full', image: stc },
+		posters: [stcHome, stcBilling, stcStore, stcServices],
 		gallery: { kind: 'screens', images: [stc, stcRegister] },
 	},
 	{

@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import type { CSSProperties } from 'react';
 import { projects } from '@/content/projects';
@@ -5,7 +6,7 @@ import { paths, projectPath } from '@/lib/routes';
 import { Browser, Code, Phone } from './screens';
 
 export function ProjectPage({ index, active }: { index: number; active: boolean }) {
-	const { title, summary, facts, site, code, gallery } = projects[index];
+	const { title, summary, facts, site, code, posters, gallery } = projects[index];
 	const next = projects[index + 1];
 	const nextColors = (
 		next
@@ -40,6 +41,18 @@ export function ProjectPage({ index, active }: { index: number; active: boolean 
 					</Link>
 				</div>
 			</div>
+			{posters && (
+				<div className='posters'>
+					{posters.map((poster) => (
+						<Image
+							key={poster.src}
+							src={poster}
+							alt={`${title} screens on phones and tablets`}
+							sizes='(max-width: 760px) 94vw, 580px'
+						/>
+					))}
+				</div>
+			)}
 			<div
 				className='gallery'
 				data-kind={gallery.kind}

@@ -3,8 +3,23 @@ import gsap from 'gsap';
 import { useRef, type KeyboardEvent, type PointerEvent } from 'react';
 import { fullName, profile, skills } from '@/content/profile';
 import { getUserById, searchAndStore } from '@/content/snippets';
+import chat from '@/images/chat.webp';
+import eduDashboard from '@/images/edu-dashboard.webp';
 import eduHome from '@/images/edu-home.webp';
+import eduServices from '@/images/edu-services.webp';
+import epLibrary from '@/images/ep-library.webp';
+import epMovie from '@/images/ep-movie.webp';
+import epShow from '@/images/ep-show.webp';
+import epUpcoming from '@/images/ep-upcoming.webp';
+import groceries from '@/images/groceries.webp';
 import home from '@/images/home.webp';
+import purchases from '@/images/purchases.webp';
+import shopHome from '@/images/shop-home.webp';
+import shopItem from '@/images/shop-item.webp';
+import shopList from '@/images/shop-list.webp';
+import stcBilling from '@/images/stc-billing.webp';
+import stcHome from '@/images/stc-home.webp';
+import stcStore from '@/images/stc-store.webp';
 import { reducedMotion } from '@/lib/motion';
 import { ContactButtons } from './contact-buttons';
 import { Browser, Code, Phone } from './screens';
@@ -21,6 +36,13 @@ const Title = () => (
 		<p className='work-now'>{profile.work}</p>
 	</>
 );
+
+/** Columns of project screenshots: websites, phones, websites */
+const wall = [
+	{ Screen: Browser, images: [eduHome, stcHome, shopList, eduDashboard] },
+	{ Screen: Phone, images: [home, epLibrary, groceries, epShow, purchases, epUpcoming, chat, epMovie] },
+	{ Screen: Browser, images: [stcStore, shopItem, eduServices, stcBilling, shopHome] },
+];
 
 /** Phones and upright tablets, the same condition as in globals.css */
 const STACKED = '(max-width: 760px), (max-width: 1100px) and (orientation: portrait)';
@@ -67,6 +89,10 @@ export function TwoSides({ active }: { active: boolean }) {
 					{ at: 100 },
 					{ at: 50, duration: 1.6, delay: 0.2, ease: 'expo.inOut', overwrite: true, onUpdate: draw },
 				);
+			gsap.utils.toArray<HTMLElement>('.wall > *', box.current).forEach((column, i) => {
+				const [from, to] = i % 2 ? [-50, 0] : [0, -50];
+				gsap.fromTo(column, { yPercent: from }, { yPercent: to, duration: 45 + i * 8, ease: 'none', repeat: -1 });
+			});
 			// Until someone takes hold of it, the edge sways a little
 			let ease = 0;
 			const sway = (time: number) => {
@@ -101,8 +127,16 @@ export function TwoSides({ active }: { active: boolean }) {
 			<div className='side front' aria-hidden='true'>
 				<Title />
 				<div className='collage'>
-					<Browser image={eduHome} sizes='(max-width: 760px) 86vw, 46vw' preload />
-					<Phone image={home} sizes='190px' />
+					<div className='wall'>
+						{wall.map(({ Screen, images }, i) => (
+							<div key={i}>
+								{/* Twice, so the column can loop without a gap */}
+								{[...images, ...images].map((image, k) => (
+									<Screen key={k} image={image} sizes='(max-width: 760px) 42vw, 22vw' />
+								))}
+							</div>
+						))}
+					</div>
 				</div>
 			</div>
 			<div className='side back' aria-hidden='true'>
