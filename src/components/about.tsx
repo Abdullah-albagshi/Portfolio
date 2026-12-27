@@ -5,8 +5,8 @@ import Link from 'next/link';
 import { useRef } from 'react';
 import { jobs, profile, skills, studies } from '@/content/profile';
 import { paths } from '@/lib/routes';
+import { Hero } from './hero';
 import { SkillList } from './skill-list';
-import { TwoSides } from './two-sides';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -42,7 +42,7 @@ export function About({ active }: { active: boolean }) {
 
 	return (
 		<section ref={sheet} className='sheet about' aria-label='About' tabIndex={-1} inert={!active}>
-			<TwoSides active={active} />
+			<Hero active={active} />
 			<div className='story'>
 				<p className='intro'>{profile.intro}</p>
 			</div>

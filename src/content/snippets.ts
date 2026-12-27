@@ -43,24 +43,3 @@ export const searchHeader: Snippet = {
   return () => clearTimeout(handler);
 }, [input, router, searchParams]);`,
 };
-
-// nextjs-socially
-export const getUserById: Snippet = {
-	file: 'user.action.ts',
-	source: `export async function getUserById(clerkId: string) {
-  return prisma.user.findUnique({
-    where: {
-      clerkId: clerkId,
-    },
-    include: {
-      _count: {
-        select: {
-          followers: true,
-          following: true,
-          posts: true,
-        },
-      },
-    },
-  });
-}`,
-};
