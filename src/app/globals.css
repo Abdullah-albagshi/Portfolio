@@ -1,5 +1,8 @@
 :root {
-	--pad: clamp(18px, 4vw, 64px);
+	/* Backgrounds fill the window, content stops at 1200px and stays in the middle */
+	--pad: max(clamp(18px, 4vw, 64px), (100vw - 1200px) / 2);
+	/* Where project titles and their text start */
+	--lead: calc(var(--pad) + min(13vw, 140px));
 	/* Space above and below each part of a page */
 	--gap: clamp(28px, 3.6vw, 52px);
 }
@@ -57,7 +60,7 @@ button {
 	position: fixed;
 	z-index: 8;
 	inset: 0 0 auto;
-	padding: calc(var(--pad) * 0.4) var(--pad);
+	padding: clamp(8px, 1.6vw, 24px) var(--pad);
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
@@ -358,11 +361,11 @@ button {
 }
 .titles > * {
 	position: absolute;
-	left: 18%;
+	left: var(--lead);
 	top: 50%;
 	transform: translateY(-50%);
 	font-weight: 900;
-	font-size: clamp(42px, 6.6vw, 140px);
+	font-size: clamp(42px, 6.6vw, 104px);
 	line-height: 0.86;
 	letter-spacing: -0.01em;
 	font-variation-settings: 'wdth' var(--w, 125);
@@ -397,7 +400,7 @@ button {
 	margin: 0;
 }
 .count {
-	left: 18%;
+	left: var(--lead);
 	top: 76%;
 	translate: 0 -100%;
 	font-weight: 800;
@@ -455,11 +458,11 @@ button {
 	display: grid;
 	grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
 	gap: 20px 8%;
-	padding: 0 var(--pad) var(--gap) calc(var(--pad) + 13%);
+	padding: 0 var(--pad) var(--gap) var(--lead);
 }
 .summary {
 	margin: 0;
-	font-size: clamp(19px, 1.7vw, 28px);
+	font-size: clamp(19px, 1.7vw, 25px);
 	line-height: 1.3;
 	font-weight: 600;
 	text-wrap: pretty;
@@ -516,7 +519,7 @@ button {
 .next {
 	display: block;
 	overflow: clip;
-	padding: var(--gap) var(--pad) var(--gap) calc(var(--pad) + 13%);
+	padding: var(--gap) var(--pad) var(--gap) var(--lead);
 	background: var(--next);
 	color: var(--next-ink);
 	text-decoration: none;
@@ -533,7 +536,7 @@ button {
 .next b {
 	display: block;
 	font-weight: 900;
-	font-size: clamp(38px, 5vw, 100px);
+	font-size: clamp(38px, 5vw, 76px);
 	line-height: 0.9;
 	white-space: pre;
 	color: transparent;
@@ -686,7 +689,7 @@ button {
 .role {
 	margin: 0 0 14px;
 	font-weight: 800;
-	font-size: clamp(20px, 2vw, 32px);
+	font-size: clamp(20px, 2vw, 29px);
 	font-variation-settings: 'wdth' 118;
 	line-height: 1;
 }
@@ -725,7 +728,7 @@ button {
 }
 .story .intro {
 	max-width: 26em;
-	font-size: clamp(20px, 1.9vw, 32px);
+	font-size: clamp(20px, 1.9vw, 28px);
 	line-height: 1.3;
 	font-weight: 700;
 	text-wrap: pretty;
@@ -739,11 +742,14 @@ button {
 }
 .skills {
 	display: grid;
-	grid-template-columns: 1.7fr 1.2fr 1fr;
+	grid-template-columns: 1.6fr 1.2fr 1fr;
+	gap: 12px;
+	padding: 0 var(--pad) var(--gap);
 	overflow: clip;
 }
 .skills > div {
-	padding: calc(var(--gap) * 0.8) clamp(20px, 2.4vw, 40px);
+	padding: 24px clamp(20px, 2vw, 28px) 28px;
+	border-radius: 20px;
 	background: var(--fill);
 	color: var(--text);
 }
@@ -759,9 +765,6 @@ button {
 	--fill: var(--tools);
 	--text: var(--tools-ink);
 }
-.skills > :first-child {
-	padding-left: var(--pad);
-}
 .skills ul {
 	list-style: none;
 	margin: 0;
@@ -770,14 +773,14 @@ button {
 	flex-wrap: wrap;
 	gap: 0.22em 0.7em;
 	font-weight: 900;
-	font-size: clamp(22px, 1.9vw, 34px);
+	font-size: clamp(21px, 1.8vw, 26px);
 	line-height: 1.15;
 }
 .skills .small {
 	margin-top: 1.1em;
 	gap: 0.45em 1.1em;
 	font-weight: 700;
-	font-size: clamp(15px, 1.1vw, 20px);
+	font-size: clamp(15px, 1.1vw, 16px);
 }
 .skills li {
 	display: flex;
@@ -807,7 +810,7 @@ button {
 }
 .story h2 {
 	margin-bottom: 16px;
-	font-size: clamp(28px, 2.9vw, 50px);
+	font-size: clamp(28px, 2.9vw, 42px);
 	font-weight: 900;
 	line-height: 1;
 	font-variation-settings: 'wdth' 118;
@@ -828,7 +831,7 @@ button {
 }
 .entry h3 {
 	margin: 0;
-	font-size: clamp(20px, 1.6vw, 28px);
+	font-size: clamp(20px, 1.6vw, 23px);
 	font-weight: 900;
 	line-height: 1.15;
 	font-variation-settings: 'wdth' 112;
@@ -907,7 +910,7 @@ button {
 .ask {
 	margin: 0 0 20px;
 	font-weight: 700;
-	font-size: clamp(19px, 1.6vw, 26px);
+	font-size: clamp(19px, 1.6vw, 24px);
 	line-height: 1.25;
 }
 .ways {
@@ -927,7 +930,7 @@ button {
 }
 .way b {
 	font-weight: 900;
-	font-size: clamp(26px, 2.9vw, 50px);
+	font-size: clamp(26px, 2.9vw, 42px);
 	line-height: 1;
 	font-variation-settings: 'wdth' 118;
 }
@@ -956,7 +959,7 @@ button {
 
 .not-found {
 	min-height: 100svh;
-	padding: var(--pad);
+	padding: 24px var(--pad);
 	display: flex;
 	flex-direction: column;
 	justify-content: center;
@@ -993,9 +996,6 @@ button {
 	}
 	.skills {
 		grid-template-columns: 1fr;
-	}
-	.skills > div {
-		padding: 24px var(--pad) 28px;
 	}
 	[data-kind='phones'] {
 		grid-template-columns: repeat(3, minmax(0, 190px));

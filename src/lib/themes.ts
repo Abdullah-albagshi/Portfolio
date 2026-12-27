@@ -20,9 +20,9 @@ const mixed: Theme = {
 	accents: {
 		whatsapp: ['#2fd17a', '#052e1c'],
 		cv: ['#ff9ccb', '#3a0520'],
-		front: ['#ff5b2e', '#1c0a05'],
-		back: ['#2036f5', '#ffffff'],
-		tools: ['#ff9ccb', '#3a0520'],
+		front: ['#fbe9d0', '#0f5c56'],
+		back: ['#17756a', '#fff6e8'],
+		tools: ['#0a423e', '#fbe9d0'],
 	},
 	looks: [
 		look('#0a7d4c', '#ffffff', '#b9f2cd', '#06341f', '#12965d'),
@@ -48,8 +48,8 @@ const palette = (label: string, ground: string, ink: string, strong: string, sof
 		accents: {
 			whatsapp: [strong, ink],
 			cv: [soft, ink],
-			front: [strong, ink],
-			back: [ink, ground],
+			front: [ink, ground],
+			back: [strong, ink],
 			tools: [soft, ink],
 		},
 		looks: [strong, soft, ground, strong, soft, strong].map((g, i) => {
