@@ -4,6 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Link from 'next/link';
 import { useRef } from 'react';
 import { jobs, profile, studies } from '@/content/profile';
+import { revealOnScroll } from '@/lib/reveal';
 import { paths } from '@/lib/routes';
 import { Hero } from './hero';
 import { Skills } from './skills';
@@ -24,6 +25,7 @@ export function About({ active }: { active: boolean }) {
 				end: () => ScrollTrigger.maxScroll(sheet.current!) + 1,
 				onToggle: ({ isActive }) => site.classList.toggle('named', isActive),
 			});
+			gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => revealOnScroll(sheet.current!));
 		},
 		{ scope: sheet },
 	);

@@ -1,6 +1,11 @@
-import { useState } from 'react';
+import { useGSAP } from '@gsap/react';
+import gsap from 'gsap';
+import { useRef, useState } from 'react';
 import { profile } from '@/content/profile';
+import { reducedMotion } from '@/lib/motion';
 import { ElasticWords } from './elastic-words';
+
+gsap.registerPlugin(useGSAP);
 
 function CopyEmail() {
 	const [label, setLabel] = useState('Copy my email');
@@ -21,11 +26,29 @@ function CopyEmail() {
 }
 
 export function Contact({ active }: { active: boolean }) {
+	const reach = useRef<HTMLDivElement>(null);
+
+	useGSAP(
+		() => {
+			if (!active || reducedMotion()) return;
+			gsap.from('.ask, .way, .links > *', {
+				y: 40,
+				opacity: 0,
+				duration: 0.9,
+				delay: 0.5,
+				stagger: 0.06,
+				ease: 'expo.out',
+				clearProps: 'transform,opacity',
+			});
+		},
+		{ dependencies: [active], scope: reach, revertOnUpdate: true },
+	);
+
 	return (
 		<section className='sheet contact' aria-label='Contact' tabIndex={-1} inert={!active}>
 			<div className='talk'>
 				<ElasticWords words={['Let’s', 'talk']} active={active} />
-				<div>
+				<div ref={reach}>
 					<p className='ask'>Have a project, a role or a question? Send me a message.</p>
 					<div className='ways'>
 						<a className='way whatsapp' href={profile.whatsapp} target='_blank' rel='noopener noreferrer'>

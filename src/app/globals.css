@@ -541,7 +541,7 @@ button {
 	white-space: pre;
 	color: transparent;
 	-webkit-text-stroke: max(1.5px, 0.11vw) var(--next-ink);
-	font-variation-settings: 'wdth' 125;
+	font-variation-settings: 'wdth' var(--w, 125);
 	transition: color 0.3s;
 }
 .next:is(:hover, :focus-visible) b {
@@ -760,11 +760,7 @@ button {
 	display: grid;
 	grid-template-columns: 1fr 5fr;
 	gap: 10px 3%;
-	padding: 18px 0 20px;
-	border-top: 2px solid;
-}
-.skill-groups > :last-child {
-	border-bottom: 2px solid;
+	padding: 20px 0;
 }
 .skill-groups h3 {
 	margin: 0;
@@ -802,9 +798,11 @@ button {
 	fill: currentColor;
 	transition:
 		background 0.3s,
-		color 0.3s;
+		color 0.3s,
+		transform 0.45s cubic-bezier(0.34, 1.8, 0.64, 1);
 }
 .skill-groups [data-now] svg {
+	transform: rotate(-6deg) scale(1.1);
 	background: var(--sheet-ink);
 	color: var(--sheet);
 }
@@ -814,7 +812,21 @@ button {
 	font-size: clamp(28px, 2.9vw, 42px);
 	font-weight: 900;
 	line-height: 1;
-	font-variation-settings: 'wdth' 118;
+	font-variation-settings: 'wdth' var(--w, 118);
+}
+/* The lines are backgrounds, so that they can be drawn from left to right */
+.entry,
+.skill-groups > div {
+	--rule: linear-gradient(currentColor, currentColor);
+	--drawn: calc(var(--line, 1) * 100%) 2px;
+	background: var(--rule) 0 0 / var(--drawn) no-repeat;
+}
+.entry:last-child,
+.entry:has(+ .apart),
+.skill-groups > :last-child {
+	background:
+		var(--rule) 0 0 / var(--drawn) no-repeat,
+		var(--rule) 0 100% / var(--drawn) no-repeat;
 }
 .story .apart {
 	margin-top: var(--gap);
@@ -823,12 +835,7 @@ button {
 	display: grid;
 	grid-template-columns: 1fr 2.5fr 3.9fr;
 	gap: 6px 3%;
-	padding: 16px 0 18px;
-	border-top: 2px solid currentColor;
-}
-.entry:last-child,
-.entry:has(+ .apart) {
-	border-bottom: 2px solid currentColor;
+	padding: 18px 0;
 }
 .entry h3 {
 	margin: 0;

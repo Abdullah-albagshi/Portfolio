@@ -282,13 +282,23 @@ export function createMotion(root: HTMLElement, { route, commit, navigate }: Opt
 			};
 			gsap.fromTo(
 				'.gallery > *',
-				{ y: (_: number, el: HTMLElement) => 90 + drift(el) * 130 },
+				{ y: (_: number, el: HTMLElement) => 60 + drift(el) * 60 },
 				{
-					y: (_: number, el: HTMLElement) => -20 - drift(el) * 70,
+					y: (_: number, el: HTMLElement) => -drift(el) * 36,
 					ease: 'none',
-					scrollTrigger: { trigger: '.gallery', start: 'top bottom', end: 'bottom top', scrub: 0.6 },
+					scrollTrigger: { trigger: '.gallery', start: 'top bottom', end: 'bottom bottom', scrub: 0.6 },
 				},
 			);
+			gsap.utils.toArray<HTMLElement>('.posters img').forEach((poster, i) => {
+				gsap.from(poster, {
+					clipPath: 'inset(100% 0 0 0)',
+					scale: 1.12,
+					duration: 1.1,
+					delay: (i % 2) * 0.12,
+					ease: 'expo.out',
+					scrollTrigger: { trigger: poster, start: 'top 90%', once: true },
+				});
+			});
 			gsap.fromTo(
 				arts[scene.current],
 				{ yPercent: 0 },
@@ -299,12 +309,12 @@ export function createMotion(root: HTMLElement, { route, commit, navigate }: Opt
 				},
 			);
 			gsap.fromTo(
-				'.next b',
+				'.project .next b',
 				{ x: '12vw' },
 				{
 					x: 0,
 					ease: 'none',
-					scrollTrigger: { trigger: '.next', start: 'top bottom', end: 'bottom bottom', scrub: 0.4 },
+					scrollTrigger: { trigger: '.project .next', start: 'top bottom', end: 'bottom bottom', scrub: 0.4 },
 				},
 			);
 		}, root);
@@ -385,7 +395,7 @@ export function createMotion(root: HTMLElement, { route, commit, navigate }: Opt
 		root.append(veil);
 		gsap.fromTo(
 			veil,
-			{ clipPath: `inset(${Math.max(0, one('.next').getBoundingClientRect().top)}px 0 0 0)` },
+			{ clipPath: `inset(${Math.max(0, one('.project .next').getBoundingClientRect().top)}px 0 0 0)` },
 			{
 				clipPath: 'inset(0px 0 0 0)',
 				duration: 0.7 * pace,
